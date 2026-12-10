@@ -12,10 +12,13 @@ public class Monster {
     public int dy;                    //the speed of the hero in the y direction
     public int width;
     public int height;
-    public boolean isAlive;            //a boolean to denote if the hero is alive or dead.
+    public boolean isAlive;//a boolean to denote if the hero is alive or dead.
+
+              //a boolean to denote if the hero is alive or dead.
 
 
-    // METHOD DEFINITION SECTION
+
+        // METHOD DEFINITION SECTION
 
     // Constructor Definition
     // A constructor builds the object when called and sets variable values.
@@ -28,11 +31,14 @@ public class Monster {
         ypos = pYpos;
         dx =1;
         dy =0;
-        width = 60;
-        height = 60;
+        width = 90;
+        height = 90;
         isAlive = true;
  
     } // constructor
+
+
+
 
     //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
     public void move() {
@@ -41,6 +47,8 @@ public class Monster {
  
     }
 }
+
+
 
 
 

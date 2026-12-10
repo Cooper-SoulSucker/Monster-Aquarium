@@ -38,15 +38,20 @@ public class BasicGameApp implements Runnable {
    public JPanel panel;
    
 	public BufferStrategy bufferStrategy;
-	public Image aquariumPic,fredPic,sullyPic;
+	public Image schoolPic,fredPic,sullyPic,RandallPic,miniMonsterPic,lizardMonsterPic;
 
 
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
-	private Monster aquarium;
+	private Monster school;
+	private Mike miniMonster;
+	private Randall lizardMonster;
 
 
-   // Main method definition
+
+
+
+	// Main method definition
    // This is the code that runs first and automatically
 	public static void main(String[] args) {
 		BasicGameApp ex = new BasicGameApp();   //creates a new instance of the game
@@ -64,11 +69,18 @@ public class BasicGameApp implements Runnable {
        
       //variable and objects
       //create (construct) the objects needed for the game and load up 
-		aquariumPic = Toolkit.getDefaultToolkit().getImage("backroundPic.png"); //load the picture
-		aquarium = new Monster(10,100);
+		schoolPic = Toolkit.getDefaultToolkit().getImage("backroundPic.png"); //load the picture
+		miniMonsterPic = Toolkit.getDefaultToolkit().getImage("backroundPic.png"); //load the picture
+		lizardMonsterPic = Toolkit.getDefaultToolkit().getImage("backroundPic.png"); //load the picture
+
+		school = new Monster(20,200);
+		miniMonster = new Mike (10,100);
+		lizardMonster = new Randall (30,300);
+
 
 		fredPic = Toolkit.getDefaultToolkit().getImage("fredPic.png"); //load the picture
 		sullyPic = Toolkit.getDefaultToolkit().getImage("sullyPic.png"); //load the picture
+		RandallPic = Toolkit.getDefaultToolkit().getImage("Randall.png");//load the picture
 
 
 
@@ -98,7 +110,9 @@ public class BasicGameApp implements Runnable {
 	public void moveThings()
 	{
       //calls the move( ) code in the objects
-		aquarium.move();
+		school.move();
+		miniMonster. move();
+		lizardMonster. move();
 
 	}
 	
@@ -149,10 +163,14 @@ public class BasicGameApp implements Runnable {
 		g.clearRect(0, 0, WIDTH, HEIGHT);
 
       //draw the image of the astronaut
-		g.drawImage(aquariumPic, 0, 0, WIDTH,HEIGHT, null);
+		g.drawImage(schoolPic, 0, 0, WIDTH,HEIGHT, null);
+		g.drawImage(miniMonsterPic, 0, 0, WIDTH,HEIGHT, null);
+		g.drawImage(lizardMonsterPic, 0, 0, WIDTH,HEIGHT, null);
 
-		g.drawImage(fredPic, aquarium.xpos, aquarium.ypos, aquarium.width, aquarium.height, null);
-		g.drawImage(sullyPic, aquarium.xpos, aquarium.ypos, aquarium.width, aquarium.height, null);
+		g.drawImage(fredPic, school.xpos, school.ypos, school.width, school.height, null);
+		g.drawImage(sullyPic, miniMonster.xpos, miniMonster.ypos, miniMonster.width, miniMonster.height, null);
+		g.drawImage(RandallPic, lizardMonster.xpos, lizardMonster.ypos, lizardMonster.width, lizardMonster.height, null);
+
 
 		g.dispose();
 
