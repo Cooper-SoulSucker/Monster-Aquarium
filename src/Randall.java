@@ -1,3 +1,5 @@
+import java.awt.*;
+
 public class Randall {
     //VARIABLE DECLARATION SECTION
     //Here's where you state which variables you are going to use.
@@ -9,22 +11,42 @@ public class Randall {
     public int width;
     public int height;
     public boolean isAlive;
+    public Rectangle hitbox;
+    public boolean isCrashing;
 
     public Randall(int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
-        dx = 1;
-        dy = 0;
+        dx = 10;
+        dy = 5;
         width = 90;
         height = 90;
         isAlive = true;
+        hitbox = new Rectangle(xpos, ypos, width, height);
+        isCrashing = false;
 
     } // constructor
 
     public void move() {
+        bounce();
         xpos = xpos + dx;
         ypos = ypos + dy;
+        hitbox = new Rectangle(xpos, ypos, width, height);
 
+    }
+    public void bounce(){
+        if(xpos>910){
+            dx= -dx;
+        }
+        if(xpos<0){
+            dx=-dx;
+        }
+        if(ypos>650){
+            dy= -dy;
+        }
+        if(ypos<0){
+            dy=-dy;
+        }
     }
 }
 

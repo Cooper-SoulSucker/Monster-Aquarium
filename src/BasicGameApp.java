@@ -74,8 +74,8 @@ public class BasicGameApp implements Runnable {
 		lizardMonsterPic = Toolkit.getDefaultToolkit().getImage("backroundPic.png"); //load the picture
 
 		school = new Monster(20,200);
-		miniMonster = new Mike (10,100);
-		lizardMonster = new Randall (30,300);
+		miniMonster = new Mike (10,50);
+		lizardMonster = new Randall (10,50);
 
 
 		fredPic = Toolkit.getDefaultToolkit().getImage("fredPic.png"); //load the picture
@@ -110,10 +110,30 @@ public class BasicGameApp implements Runnable {
 	public void moveThings()
 	{
       //calls the move( ) code in the objects
+		crashing();
 		school.move();
 		miniMonster. move();
 		lizardMonster. move();
 
+	}
+	public void crashing(){
+		if (miniMonster.hitbox.intersects(lizardMonster.hitbox)&& miniMonster.isCrashing == false){
+			System.out.println("crash");
+			System.out.println(miniMonster.isCrashing);
+			miniMonster.dx= -miniMonster.dx;
+			lizardMonster.dx= -lizardMonster.dx;
+			miniMonster.width= miniMonster.width + 5;
+			miniMonster.height= miniMonster.height + 5;
+			lizardMonster.width= lizardMonster.width + 5;
+			lizardMonster.height= lizardMonster.height + 5;
+
+
+			miniMonster.isCrashing = true;
+
+		}
+		if(!miniMonster.hitbox.intersects(lizardMonster.hitbox)){ // when they are not crashng
+			miniMonster.isCrashing = false;
+		}
 	}
 	
    //Pauses or sleeps the computer for the amount specified in milliseconds

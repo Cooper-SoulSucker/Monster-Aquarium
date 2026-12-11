@@ -31,8 +31,8 @@ public class Monster {
         ypos = pYpos;
         dx =1;
         dy =0;
-        width = 90;
-        height = 90;
+        width = 70;
+        height = 70;
         isAlive = true;
  
     } // constructor
@@ -42,9 +42,25 @@ public class Monster {
 
     //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
     public void move() {
+        wrap();
         xpos = xpos + dx;
         ypos = ypos + dy;
  
+    }
+    public void wrap(){
+        System.out.println(ypos);
+        if(ypos >= 700){ //bottom wall
+            ypos = 0;
+
+        }
+        System.out.println(xpos);
+        if(xpos >= 1000){
+            xpos= 0;
+        }
+
+        //todo: make the asroid wrap on all walls
+
+
     }
 }
 
